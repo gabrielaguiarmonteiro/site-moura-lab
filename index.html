@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MouraLab - Laboratório de Análises Clínicas | Acaraú - CE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Cores Oficiais MouraLab */
+        :root {
+            --blue-dark: #0F1D3A; 
+            --blue-light: #E6F0FA;
+            --red-brand: #A81B1E; 
+            --red-light: #FCE8E8;
+            --light-bg: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-muted: #7F8C8D;
+            --whatsapp-green: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        /* ----- CABEÇALHO ----- */
+        header {
+            background-color: var(--white);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* Estrutura do Logotipo */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        
+        .logo-link:hover {
+            transform: scale(1.02);
+        }
+        
+        .logo-text-box {
+            display: flex;
+            flex-direction: column;
+            width: auto;
+        }
+        
+        .logo-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--blue-dark);
+            line-height: 1;
+            letter-spacing: -1px;
+            text-align: justify;
+        }
+        
+        .logo-title span {
+            color: var(--red-brand);
+        }
+        
+        .logo-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.55rem; 
+            color: var(--text-muted);
+            letter-spacing: 0.3px; 
+            margin-top: 5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-align: justify;
+            text-align-last: justify;
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--blue-dark);
+            font-weight: 600;
+            margin-left: 30px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--red-brand);
+        }
+        
+        .btn-header {
+            background-color: var(--red-brand);
+            color: var(--white);
+            padding: 10px 25px;
+            border-radius: 25px;
+            margin-left: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }        
+        
+        .btn-header:hover {
+            background-color: #8A1518;
+        }
+        
+        /* ----- HERO SECTION ----- */
+        .hero {
+            background: linear-gradient(135deg, var(--blue-dark) 0%, #1A2F5A 100%);
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light-bg);
+            transform: skewY(-2deg);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--red-brand);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: #D1D5DB;
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* ----- DIFERENCIAIS ----- */
+        .features {
+            padding: 80px 5%;
+            background-color: var(--light-bg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 5px solid var(--blue-dark);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card.highlight {
+            border-bottom: 5px solid var(--red-brand);
+            background-color: var(--red-light);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* ----- SERVIÇOS ----- */
+        .services {
+            padding: 80px 5%;
+            background-color: var(--white);
+            text-align: center;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: var(--blue-dark);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-item {
+            background: var(--blue-light);
+            padding: 30px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--blue-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            border: 1px solid rgba(15, 29, 58, 0.1);
+        }
+        
+        /* ----- BANNER TOXICOLÓGICO ----- */
+        .banner-tox {
+            background: linear-gradient(to right, var(--red-brand), #8A1518);
+            color: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .banner-tox h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        /* ----- INSTAGRAM ----- */
+        .instagram-section {
+            padding: 80px 5%;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        
+        .btn-instagram {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(220, 39, 67, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 30px;
+        }
+        
+        .btn-instagram:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(220, 39, 67, 0.4);
+        }
+        
+        /* ----- RODAPÉ ----- */
+        footer {
+            background-color: var(--blue-dark);
+            color: var(--white);
+            padding: 60px 5% 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h4 {
+            color: var(--red-brand);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .footer-col p {
+            margin-bottom: 15px;
+            color: #D1D5DB;
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #9CA3AF;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+        
+        /* Responsividade Mobile */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav a {
+                margin: 0 15px;
+                font-size: 1rem;
+            }
+            
+            .btn-header {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .service-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#inicio" class="logo-link">
+            <!-- SVG Modificado: Onda invertida, Frasco e M alargados proporcionalmente -->
+            <svg width="55" height="65" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Substância (Onda invertida e alargada) -->
+                <path d="M 30,80 Q 40,85 50,80 Q 60,75 70,80 L 70,90 A 20,20 0 0 1 30,90 Z" fill="var(--red-brand)" />
+
+                <!-- Gargalo do frasco (Alargado) -->
+                <rect x="22" y="10" width="56" height="8" rx="4" fill="var(--blue-dark)" />
+                
+                <!-- Corpo do frasco (Alargado) -->
+                <path d="M 30,18 L 30,90 A 20,20 0 0 0 70,90 L 70,18" fill="none" stroke="var(--blue-dark)" stroke-width="8" stroke-linecap="round" />
+                
+                <!-- Letra M (Alargada proporcionalmente mantendo traços uniformes) -->
+                <path d="M 8,103 L 8,13 L 50,58 L 92,13 L 92,103 L 80,103 L 80,47 L 50,77 L 20,47 L 20,103 Z" fill="var(--red-brand)" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text-box">
+                <div class="logo-title">MOURA<span>LAB</span></div>
+                <div class="logo-subtitle">— LABORATÓRIO DE ANÁLISES CLÍNICAS —</div>
+            </div>
+        </a>
+        
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#diferenciais">Nossa Estrutura</a>
+            <a href="#servicos">Exames</a>
+            <a href="#contato">Localização</a>
+            <a href="https://wa.me/5588999496146" target="_blank" class="btn-header">Fale Conosco</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Seu laboratório de análises clínicas em <span>ACARAÚ</span></h1>
+            <p>Confiabilidade, tecnologia e atendimento humanizado. Estamos pertinho de você para cuidar da sua saúde com a agilidade que você merece.</p>
+            <a href="https://wa.me/5588999496146" class="btn-whatsapp" target="_blank">
+                📱 Agendar Exame pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🏥</div>
+            <h3>Estrutura Moderna</h3>
+            <p>Laboratório equipado com tecnologia de ponta para garantir resultados precisos, rápidos e seguros para você e sua família.</p>
+        </div>
+        
+        <div class="feature-card highlight">
+            <div class="feature-icon">🏡</div>
+            <h3>Atendimento Domiciliar</h3>
+            <p>Mais conforto e praticidade! Nossa equipe vai até você para realizar a coleta dos seus exames no conforto do seu lar.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Canal de Dúvidas</h3>
+            <p>Tem dúvidas sobre o preparo para um exame ou jejum? Nossa equipe de atendimento está pronta para orientar você a qualquer momento.</p>
+        </div> 
+    </section>
+
+    <section id="servicos" class="services">
+        <h2 class="section-title">🔬 Conheça nossos <span>serviços</span></h2>
+        <p class="section-subtitle">Oferecemos um portfólio completo de exames para cuidar de todos os aspects da sua saúde.</p>
+        
+        <div class="service-grid">
+            <div class="service-item">🩸 Dosagens Bioquímicas</div>
+            <div class="service-item">🧪 Dosagens Hormonais</div>
+            <div class="service-item">👨‍👩‍👧‍👦 Checkup Geral (Adulto e Pediátrico)</div>
+            <div class="service-item">🤰 Teste de Gravidez</div>
+            <div class="service-item">🧬 Teste de DNA</div>
+            <div class="service-item">🔬 Análises Patológicas em Geral</div>
+        </div>
+    </section>
+
+    <section class="banner-tox">
+        <h2>⚠️ Exames Toxicológicos (CNH)</h2>
+        <p>Você sabia que o exame toxicológico é obrigatório para a renovação da CNH? Conte com a gente para realizar o seu com segurança, agilidade e total sigilo.</p>
+    </section>
+
+    <section class="instagram-section">
+        <h2 class="section-title">Nosso Instagram</h2>
+        <p class="section-subtitle">Acompanhe nosso dia a dia, receba dicas de saúde e fique por dentro de todas as novidades direto no nosso perfil.</p>
+        
+        <a href="https://instagram.com/mouralab.acarau" target="_blank" class="btn-instagram">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @mouralab.acarau
+        </a>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="color: white; font-size: 2rem; font-weight: 900; letter-spacing: -1px; text-transform: none; font-family: 'Montserrat', sans-serif;">MOURA<span style="color: var(--red-brand);">LAB</span></h4>
+                <p>O seu corpo fala, o exame de sangue revela. Cuide da sua saúde com quem é referência na região.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>📞 (88) 99949-6146</p>
+                <p>✉️ mouralab24@gmail.com</p>
+                <p>📷 @mouralab.acarau</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Localização</h4>
+                <p>📍 Rua Expedito Farias, 700</p>
+                <p>Bairro Centro</p>
+                <p>Acaraú - Ceará</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2026 MouraLab - Laboratório de Análises Clínicas. Todos os direitos reservados.
+        </div>
+    </footer>
+</body>
+</html>
